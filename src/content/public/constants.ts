@@ -1,3 +1,5 @@
+import { COPYRIGHT_AR, COPYRIGHT_EN } from '@/content/branding'
+
 export type PublicLocale = 'ar' | 'en'
 
 export const SUPPORT_EMAIL = 'atfsucy.com@gmail.com'
@@ -11,13 +13,13 @@ export const publicFooter = {
     privacy: 'سياسة الخصوصية',
     terms: 'الشروط والأحكام',
     deleteAccount: 'حذف الحساب',
-    rights: 'جميع الحقوق محفوظة.',
+    rights: COPYRIGHT_AR,
   },
   en: {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
     deleteAccount: 'Delete Account',
-    rights: 'All Rights Reserved.',
+    rights: COPYRIGHT_EN,
   },
 } satisfies Record<PublicLocale, Record<string, string>>
 

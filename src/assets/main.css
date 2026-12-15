@@ -7,10 +7,18 @@
 :root {
   --hajiz-emerald: #2e8b57;
   --hajiz-emerald-dark: #246f46;
+  --hajiz-medical: #4d1685;
+  --hajiz-medical-dark: #3a1066;
+  --hajiz-medical-accent: #22a983;
   --hajiz-bg: #f4f6f8;
   --hajiz-text: #1f2933;
   --hajiz-muted: #6b7280;
   --hajiz-border: #e5e7eb;
+}
+
+.doctor-shell {
+  --hajiz-bg: #f7f4fb;
+  background: var(--hajiz-bg);
 }
 
 * {

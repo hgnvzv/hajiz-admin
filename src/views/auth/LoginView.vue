@@ -41,17 +41,19 @@
             {{ loading ? t('login.submitting') : t('login.submit') }}
           </button>
         </form>
+        <p class="mt-6 text-center text-[11px] text-white/55">{{ copyright }}</p>
       </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { LockClosedIcon, PhoneIcon } from '@heroicons/vue/24/outline'
 import FormField from '@/components/common/FormField.vue'
+import { copyrightFor } from '@/content/branding'
 import { useAuthStore } from '@/stores/auth'
 import { useI18n } from '@/composables/useI18n'
 import { apiMessage } from '@/utils/error'
@@ -60,7 +62,8 @@ import officialLogo from '@/assets/images/logo .svg'
 const router = useRouter()
 const auth = useAuthStore()
 const toast = useToast()
-const { t, dir, isRtl } = useI18n()
+const { t, dir, isRtl, locale } = useI18n()
+const copyright = computed(() => copyrightFor(locale.value))
 
 const phone = ref('')
 const password = ref('')

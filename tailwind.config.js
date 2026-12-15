@@ -10,6 +10,13 @@ export default {
           light: '#E8F5EE',
           muted: '#4CAF7A',
         },
+        /** Doctor portal medical identity (does not replace admin brand green). */
+        medical: {
+          DEFAULT: '#4D1685',
+          dark: '#3A1066',
+          soft: '#F3EAFB',
+          accent: '#22A983',
+        },
         primary: {
           DEFAULT: '#2E8B57',
           dark: '#246F46',

@@ -62,7 +62,7 @@
           <span class="hidden text-slate-300 sm:inline">|</span>
           <RouterLink to="/delete-account" class="text-slate-600 transition hover:text-[#2E8B57]">{{ footer.deleteAccount }}</RouterLink>
         </nav>
-        <p class="text-sm font-bold text-slate-800">© HAJIZ</p>
+        <p class="text-sm font-bold text-slate-800">HAJIZ · حاجز</p>
         <p class="mt-1 text-xs text-slate-500">{{ footer.rights }}</p>
       </div>
     </footer>

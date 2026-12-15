@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useLocaleStore } from '@/stores/locale'
+import { getDoctorToken } from '@/stores/doctorAuthKeys'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
+import DoctorLayout from '@/layouts/DoctorLayout.vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 
 const router = createRouter({
@@ -57,6 +59,32 @@ const router = createRouter({
           name: 'login',
           meta: { title: 'تسجيل الدخول' },
           component: () => import('@/views/auth/LoginView.vue'),
+        },
+      ],
+    },
+    {
+      path: '/doctor/login',
+      name: 'doctor-login',
+      meta: { doctorGuest: true, titleKey: 'doctor.loginTitle' },
+      component: () => import('@/views/doctor/DoctorLoginView.vue'),
+    },
+    {
+      path: '/doctor',
+      component: DoctorLayout,
+      meta: { requiresDoctorAuth: true },
+      children: [
+        { path: '', redirect: '/doctor/dashboard' },
+        {
+          path: 'dashboard',
+          name: 'doctor-dashboard',
+          meta: { titleKey: 'doctor.dashboardTitle' },
+          component: () => import('@/views/doctor/DoctorDashboardView.vue'),
+        },
+        {
+          path: 'appointments/:bookingId',
+          name: 'doctor-consultation',
+          meta: { titleKey: 'doctor.consultation' },
+          component: () => import('@/views/doctor/DoctorConsultationView.vue'),
         },
       ],
     },
@@ -347,6 +375,10 @@ router.beforeEach((to, _, next) => {
   document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
 
   if (to.meta.public) return next()
+
+  const doctorToken = getDoctorToken()
+  if (to.meta.requiresDoctorAuth && !doctorToken) return next('/doctor/login')
+  if (to.meta.doctorGuest && doctorToken) return next('/doctor/dashboard')
 
   const auth = useAuthStore()
   const token = localStorage.getItem('admin_token') || localStorage.getItem('hajiz_admin_token')
