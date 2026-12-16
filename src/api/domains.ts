@@ -9,6 +9,7 @@ export const getPublicMedicalClinics = (params?: Record<string, unknown>) =>
 export const getPublicMedicalClinic = (businessId: string) =>
   api.get(`/public/medical/clinics/${businessId}`)
 
+/** Public catalog of clinic-affiliated doctor profiles. Admin has no separate doctors list. */
 export const getPublicMedicalDoctors = (params?: Record<string, unknown>) =>
   api.get('/public/medical/doctors', { params })
 

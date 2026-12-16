@@ -295,13 +295,13 @@ const router = createRouter({
         {
           path: 'medical/doctors',
           name: 'medical-doctors',
-          meta: { title: 'الأطباء المستقلون' },
+          meta: { titleKey: 'med.doctors' },
           component: () => import('@/views/medical/MedicalDoctorsView.vue'),
         },
         {
           path: 'medical/doctors/:id',
           name: 'medical-doctor-detail',
-          meta: { title: 'تفاصيل الطبيب' },
+          meta: { titleKey: 'med.doctorDetail' },
           component: () => import('@/views/medical/MedicalDoctorDetailView.vue'),
         },
         {
