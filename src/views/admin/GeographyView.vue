@@ -1,19 +1,19 @@
 <template>
   <div class="space-y-6" dir="rtl">
     <div class="flex flex-wrap gap-2">
-      <button v-for="t in tabs" :key="t.id" type="button" class="rounded-xl px-4 py-2 text-sm font-bold" :class="tab === t.id ? 'bg-[#2E8B57] text-white' : 'bg-slate-100'" @click="tab = t.id">
+      <button v-for="t in tabs" :key="t.id" type="button" class="rounded-xl px-4 py-2 text-sm font-bold" :class="tab === t.id ? 'bg-brand text-white' : 'bg-slate-100'" @click="tab = t.id">
         {{ t.label }}
       </button>
     </div>
 
     <section v-show="tab === 'gov'" class="space-y-4">
       <div class="flex justify-end">
-        <button type="button" class="rounded-xl bg-[#2E8B57] px-4 py-2 font-bold text-white" @click="openGov()">+ محافظة</button>
+        <button type="button" class="btn-primary" @click="openGov()">+ محافظة</button>
       </div>
-      <DataTable :columns="govCols" :rows="governorates" :loading="loading" :total="governorates.length" :page="1" :page-size="Math.max(governorates.length, 1)" empty-text="لا توجد محافظات" show-index>
+      <DataTable :columns="govCols" :rows="governorates" :loading="loading" :error="error" :total="governorates.length" :page="1" :page-size="Math.max(governorates.length, 1)" empty-text="لا توجد محافظات" show-index @retry="loadGov">
         <template #cell-isActive="{ row }">{{ row.isActive !== false ? 'مفعّلة' : 'معطّلة' }}</template>
         <template #cell-actions="{ row }">
-          <button type="button" class="text-xs font-bold text-blue-700" @click="openGov(row)">تعديل</button>
+          <button type="button" class="text-xs font-bold text-brand" @click="openGov(row)">تعديل</button>
           <button type="button" class="mr-2 text-xs font-bold text-amber-700" @click="toggleGov(row)">تبديل</button>
         </template>
       </DataTable>
@@ -25,11 +25,11 @@
           <option value="">كل المحافظات</option>
           <option v-for="g in governorates" :key="String(g.id)" :value="String(g.id)">{{ g.nameAr ?? g.name }}</option>
         </select>
-        <button type="button" class="rounded-xl bg-[#2E8B57] px-4 py-2 font-bold text-white" @click="openArea()">+ منطقة</button>
+        <button type="button" class="btn-primary" @click="openArea()">+ منطقة</button>
       </div>
-      <DataTable :columns="areaCols" :rows="areas" :loading="loading" :total="areas.length" :page="1" :page-size="Math.max(areas.length, 1)" empty-text="لا توجد مناطق" show-index>
+      <DataTable :columns="areaCols" :rows="areas" :loading="loading" :error="error" :total="areas.length" :page="1" :page-size="Math.max(areas.length, 1)" empty-text="لا توجد مناطق" show-index @retry="loadAreas">
         <template #cell-actions="{ row }">
-          <button type="button" class="text-xs font-bold text-blue-700" @click="openArea(row)">تعديل</button>
+          <button type="button" class="text-xs font-bold text-brand" @click="openArea(row)">تعديل</button>
           <button type="button" class="mr-2 text-xs font-bold text-amber-700" @click="toggleArea(row)">تبديل</button>
         </template>
       </DataTable>
@@ -41,11 +41,11 @@
           <option value="">اختر منطقة</option>
           <option v-for="a in areas" :key="String(a.id)" :value="String(a.id)">{{ a.nameAr ?? a.name }}</option>
         </select>
-        <button type="button" class="rounded-xl bg-[#2E8B57] px-4 py-2 font-bold text-white" @click="openHood()">+ حي</button>
+        <button type="button" class="btn-primary" @click="openHood()">+ حي</button>
       </div>
-      <DataTable :columns="hoodCols" :rows="hoods" :loading="loading" :total="hoods.length" :page="1" :page-size="Math.max(hoods.length, 1)" empty-text="لا توجد أحياء" show-index>
+      <DataTable :columns="hoodCols" :rows="hoods" :loading="loading" :error="error" :total="hoods.length" :page="1" :page-size="Math.max(hoods.length, 1)" empty-text="لا توجد أحياء" show-index @retry="loadHoods">
         <template #cell-actions="{ row }">
-          <button type="button" class="text-xs font-bold text-blue-700" @click="openHood(row)">تعديل</button>
+          <button type="button" class="text-xs font-bold text-brand" @click="openHood(row)">تعديل</button>
           <button type="button" class="mr-2 text-xs font-bold text-amber-700" @click="toggleHood(row)">تبديل</button>
         </template>
       </DataTable>
@@ -67,7 +67,7 @@
         <label class="flex items-center gap-2 text-sm font-bold"><input v-model="form.isActive" type="checkbox" /> مفعّل</label>
         <div class="flex justify-end gap-2">
           <button type="button" class="rounded-xl border px-4 py-2" @click="modalOpen = false">إلغاء</button>
-          <button type="submit" class="rounded-xl bg-[#2E8B57] px-4 py-2 font-bold text-white">حفظ</button>
+          <button type="submit" class="btn-primary">حفظ</button>
         </div>
       </form>
     </div>
@@ -103,6 +103,7 @@ const tabs = [
 ]
 const tab = ref('gov')
 const loading = ref(false)
+const error = ref<string | null>(null)
 const governorates = ref<Record<string, unknown>[]>([])
 const areas = ref<Record<string, unknown>[]>([])
 const hoods = ref<Record<string, unknown>[]>([])
@@ -143,11 +144,13 @@ function listOf(data: unknown) {
 
 async function loadGov() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminGovernorates()
     governorates.value = listOf(res.data)
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل المحافظات'))
+    governorates.value = []
+    error.value = apiMessage(e, 'تعذر تحميل المحافظات')
   } finally {
     loading.value = false
   }
@@ -155,11 +158,13 @@ async function loadGov() {
 
 async function loadAreas() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminAreas({ governorateId: areaGovId.value || undefined })
     areas.value = listOf(res.data)
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل المناطق'))
+    areas.value = []
+    error.value = apiMessage(e, 'تعذر تحميل المناطق')
   } finally {
     loading.value = false
   }
@@ -171,11 +176,13 @@ async function loadHoods() {
     return
   }
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminNeighborhoods({ areaId: hoodAreaId.value })
     hoods.value = listOf(res.data)
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الأحياء'))
+    hoods.value = []
+    error.value = apiMessage(e, 'تعذر تحميل الأحياء')
   } finally {
     loading.value = false
   }

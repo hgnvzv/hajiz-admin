@@ -54,11 +54,13 @@
         :columns="columns"
         :rows="rows"
         :loading="loading"
+        :error="error"
         :total="total"
         :page="page"
         :page-size="pageSize"
         empty-text="لا توجد إشعارات"
         @page-change="onPage"
+        @retry="load"
       >
         <template #cell-title="{ row }">
           <button type="button" class="font-bold text-primary hover:underline" @click="openNotification(row)">
@@ -128,6 +130,7 @@ const columns: ColumnDef[] = [
 
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -158,6 +161,7 @@ function openNotification(row: Record<string, unknown>) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getNotifications({ page: page.value, pageSize })
     const d = res.data as { items?: Record<string, unknown>[]; total?: number; unreadCount?: number }
@@ -165,7 +169,9 @@ async function load() {
     total.value = d.total ?? 0
     if (d.unreadCount != null) notifications.unreadCount = Number(d.unreadCount)
   } catch (e) {
-    toast.error(apiMessage(e))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الإشعارات')
   } finally {
     loading.value = false
   }

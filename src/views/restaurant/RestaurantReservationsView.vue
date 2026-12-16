@@ -13,10 +13,10 @@
           <option value="">كل الحالات</option>
           <option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option>
         </select>
-        <button type="button" class="rounded-xl bg-amber-600 px-5 py-2.5 font-bold text-white" @click="load">بحث</button>
+        <button type="button" class="btn-accent px-5" @click="load">بحث</button>
       </div>
     </div>
-    <DataTable :columns="columns" :rows="rows" :loading="loading" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد حجوزات" show-index @page-change="onPage">
+    <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد حجوزات" show-index @page-change="onPage" @retry="load">
       <template #cell-status="{ row }">{{ reservationStatusLabel(row.status) }}</template>
       <template #cell-date="{ row }">{{ formatDateShort(String(row.bookedAtUtc ?? row.appointmentDate ?? row.createdAt ?? '')) }}</template>
     </DataTable>
@@ -53,6 +53,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -82,6 +83,7 @@ function reservationStatusLabel(status: unknown) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getBookings({
       page: page.value,
@@ -94,7 +96,9 @@ async function load() {
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الحجوزات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الحجوزات')
   } finally {
     loading.value = false
   }

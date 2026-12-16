@@ -3,14 +3,14 @@
     <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div class="flex flex-wrap items-end gap-3">
         <div class="flex flex-wrap gap-2">
-          <button v-for="f in filters" :key="f.value" type="button" class="rounded-xl px-4 py-2 text-sm font-bold" :class="status === f.value ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'" @click="setStatus(f.value)">
+          <button v-for="f in filters" :key="f.value" type="button" class="rounded-xl px-4 py-2 text-sm font-bold" :class="status === f.value ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600'" @click="setStatus(f.value)">
             {{ f.label }}
           </button>
         </div>
         <div class="min-w-[220px] flex-1">
           <input v-model="search" type="search" class="w-full rounded-xl border border-slate-200 px-4 py-2.5" placeholder="بحث بالاسم أو الهاتف" @keyup.enter="apply" />
         </div>
-        <button type="button" class="rounded-xl bg-blue-600 px-5 py-2.5 font-bold text-white" @click="apply">بحث</button>
+        <button type="button" class="rounded-xl bg-brand px-5 py-2.5 font-bold text-white" @click="apply">بحث</button>
       </div>
     </div>
 
@@ -18,15 +18,17 @@
       :columns="columns"
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا توجد حسابات حرفيين"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-fullName="{ row }">
-        <RouterLink :to="`/craftsmen/${row.id}`" class="font-bold text-blue-600 hover:underline">
+        <RouterLink :to="`/craftsmen/${row.id}`" class="font-bold text-brand hover:underline">
           {{ row.fullName ?? row.name ?? '—' }}
         </RouterLink>
       </template>
@@ -36,7 +38,7 @@
       <template #cell-professions="{ row }">
         <div class="flex flex-wrap items-center gap-1">
           <span class="font-bold text-slate-800">{{ professionsCount(row) }}</span>
-          <span v-if="professionsCount(row) === 3" class="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">3/3</span>
+          <span v-if="professionsCount(row) === 3" class="rounded-full bg-brand-light px-2 py-0.5 text-xs font-bold text-brand">3/3</span>
           <span v-if="professionsCount(row) > 3" class="rounded-full bg-red-50 px-2 py-0.5 text-xs font-bold text-red-700">تجاوز الحد</span>
         </div>
       </template>
@@ -54,8 +56,8 @@
       </template>
       <template #cell-actions="{ row }">
         <div class="flex flex-wrap gap-1.5">
-          <RouterLink :to="`/craftsmen/${row.id}`" class="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-700">تفاصيل</RouterLink>
-          <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700" @click="approve(row)">قبول</button>
+          <RouterLink :to="`/craftsmen/${row.id}`" class="rounded-lg bg-brand-light px-2.5 py-1.5 text-xs font-bold text-brand">تفاصيل</RouterLink>
+          <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-accent-light px-2.5 py-1.5 text-xs font-bold text-accent-dark" @click="approve(row)">قبول</button>
           <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-700" @click="openReject(row)">رفض</button>
           <button type="button" class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-700" @click="toggle(row)">
             {{ row.isActive === false ? 'تفعيل' : 'إيقاف' }}
@@ -101,6 +103,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -118,13 +121,16 @@ function professionsCount(row: Record<string, unknown>) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getCraftsmen({ status: status.value || undefined, search: search.value || undefined, page: page.value, pageSize })
     const d = normalizePaged(res.data)
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الحرفيين'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الحرفيين')
   } finally {
     loading.value = false
   }

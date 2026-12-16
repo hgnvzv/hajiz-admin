@@ -3,12 +3,14 @@
     :columns="columns"
     :rows="rows"
     :loading="loading"
+    :error="error"
     :total="total"
     :page="page"
     :page-size="pageSize"
     empty-text="لا توجد إعلانات"
     show-index
     @page-change="emit('page-change', $event)"
+    @retry="emit('retry')"
   >
     <template #cell-thumbnail="{ row }">
       <button type="button" class="inline-block" @click="emit('view', asAd(row))">
@@ -67,7 +69,7 @@
         <button
           v-if="canEdit(asAd(row))"
           type="button"
-          class="action-btn bg-blue-50 text-blue-700"
+          class="action-btn bg-brand-light text-brand"
           @click="emit('edit', asAd(row))"
         >
           تعديل
@@ -75,7 +77,7 @@
         <button
           v-if="row.status === 'Pending'"
           type="button"
-          class="action-btn bg-emerald-50 text-emerald-700"
+          class="action-btn bg-accent-light text-accent-dark"
           @click="emit('approve', asAd(row))"
         >
           قبول
@@ -131,6 +133,7 @@ import type { AdvertisementDto } from '@/types/advertisement'
 defineProps<{
   rows: Record<string, unknown>[]
   loading: boolean
+  error?: string | null
   total: number
   page: number
   pageSize: number
@@ -138,6 +141,7 @@ defineProps<{
 
 const emit = defineEmits<{
   'page-change': [page: number]
+  retry: []
   view: [row: AdvertisementDto]
   edit: [row: AdvertisementDto]
   approve: [row: AdvertisementDto]

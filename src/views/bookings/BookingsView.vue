@@ -65,12 +65,14 @@
       :columns="columns"
       :rows="displayRows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا توجد حجوزات"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-customerName="{ row }">
         <div>
@@ -86,7 +88,7 @@
       </template>
       <template #cell-services="{ row }">
         <div class="flex flex-wrap gap-1">
-          <span v-for="service in servicesOf(row)" :key="service" class="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">
+          <span v-for="service in servicesOf(row)" :key="service" class="rounded-full bg-brand-light px-2 py-0.5 text-xs font-bold text-brand">
             {{ service }}
           </span>
           <span v-if="!servicesOf(row).length">—</span>
@@ -258,6 +260,7 @@ const columns: ColumnDef[] = [
 
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -310,6 +313,7 @@ async function loadBusinesses() {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getBookings({
       search: search.value || undefined,
@@ -325,7 +329,9 @@ async function load() {
     summary.value = d.summary ?? {}
     total.value = d.total ?? Number(d.summary?.total ?? 0)
   } catch (e) {
-    toast.error(apiMessage(e))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الحجوزات')
   } finally {
     loading.value = false
   }

@@ -7,7 +7,7 @@
           :key="f.value"
           type="button"
           class="rounded-xl px-4 py-2 text-sm font-bold transition"
-          :class="status === f.value ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"
+          :class="status === f.value ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600'"
           @click="setStatus(f.value)"
         >
           {{ f.label }}
@@ -19,12 +19,14 @@
       :columns="columns"
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا توجد عروض أو خصومات"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-businessName="{ row }">
         <p class="font-bold text-slate-900">{{ businessLabel(row) }}</p>
@@ -68,7 +70,7 @@
           <button
             v-if="String(row.status) === 'Pending'"
             type="button"
-            class="rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700"
+            class="rounded-lg bg-accent-light px-2 py-1 text-xs font-bold text-accent-dark"
             @click="approve(row)"
           >
             قبول
@@ -133,6 +135,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -191,6 +194,7 @@ function syncOrderDraft() {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminDiscounts({
       status: status.value || undefined,
@@ -202,7 +206,9 @@ async function load() {
     total.value = d.total
     syncOrderDraft()
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الخصومات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الخصومات')
   } finally {
     loading.value = false
   }

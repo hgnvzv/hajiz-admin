@@ -67,6 +67,9 @@ export const activateBusiness = (id: string) => api.put(`/admin/businesses/${id}
 export const deleteBusiness = (id: string) => api.delete(`/admin/businesses/${id}`)
 
 // ── Users / Customers ──
+// Contract: GET /admin/customers?search&page&pageSize (AdminCustomersController).
+// Path is correct. Production 404 is a missing deploy — surface the API error.
+// Do not switch this list to GET /admin/users?userType=customer.
 export const getUsers = (params?: Record<string, unknown>) =>
   api.get('/admin/users', { params })
 

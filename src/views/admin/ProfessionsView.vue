@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-6" dir="rtl">
     <div class="flex justify-end">
-      <button type="button" class="rounded-xl bg-blue-600 px-5 py-2.5 font-bold text-white" @click="openCreate">+ حرفة جديدة</button>
+      <button type="button" class="rounded-xl bg-brand px-5 py-2.5 font-bold text-white" @click="openCreate">+ حرفة جديدة</button>
     </div>
-    <DataTable :columns="columns" :rows="rows" :loading="loading" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد حرف" show-index>
+    <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد حرف" show-index @retry="load">
       <template #cell-icon="{ row }"><span class="text-2xl">{{ row.icon || '🛠️' }}</span></template>
       <template #cell-isActive="{ row }">
-        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">{{ row.isActive !== false ? 'مفعّلة' : 'معطّلة' }}</span>
+        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-accent-light text-accent-dark' : 'bg-slate-100 text-slate-600'">{{ row.isActive !== false ? 'مفعّلة' : 'معطّلة' }}</span>
       </template>
       <template #cell-actions="{ row }">
         <div class="flex flex-wrap gap-1.5">
@@ -29,7 +29,7 @@
           <input v-model.number="form.displayOrder" type="number" class="w-full rounded-xl border border-slate-200 px-3 py-2.5" placeholder="الترتيب" />
           <div class="flex gap-3 pt-2">
             <button type="button" class="flex-1 rounded-xl border border-slate-200 py-2.5 font-bold" @click="modalOpen = false">إلغاء</button>
-            <button type="submit" class="flex-1 rounded-xl bg-blue-600 py-2.5 font-bold text-white">حفظ</button>
+            <button type="submit" class="flex-1 rounded-xl bg-brand py-2.5 font-bold text-white">حفظ</button>
           </div>
         </form>
       </div>
@@ -55,16 +55,19 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(true)
+const error = ref<string | null>(null)
 const modalOpen = ref(false)
 const form = ref({ nameAr: '', name: '', icon: '', displayOrder: 0 })
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getProfessions()
     rows.value = Array.isArray(res.data) ? res.data as Record<string, unknown>[] : []
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الحرف'))
+    rows.value = []
+    error.value = apiMessage(e, 'تعذر تحميل الحرف')
   } finally {
     loading.value = false
   }

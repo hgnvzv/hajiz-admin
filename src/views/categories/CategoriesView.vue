@@ -12,6 +12,9 @@
 
     <div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
       <div v-if="loading" class="py-16"><LoadingSpinner /></div>
+      <div v-else-if="error" class="p-4">
+        <ErrorBanner :message="error" :retry="load" retry-label="إعادة المحاولة" />
+      </div>
       <table v-else class="w-full text-right text-sm">
         <thead class="bg-gradient-to-l from-primary to-primary-dark text-white">
           <tr>
@@ -37,7 +40,7 @@
               <i
                 v-if="isTablerIcon(c.icon)"
                 :class="['ti', c.icon]"
-                style="color:#10B981; font-size:20px"
+                style="color:#22A983; font-size:20px"
               ></i>
               <span v-else class="text-2xl">{{ c.icon || '📁' }}</span>
             </td>
@@ -46,7 +49,7 @@
             <td class="px-4 py-3">{{ c.displayOrder ?? 0 }}</td>
             <td class="px-4 py-3">{{ c.businessCount ?? 0 }}</td>
             <td class="px-4 py-3">
-              <span class="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-800">
+              <span class="rounded-full bg-brand-light px-2 py-0.5 text-xs font-bold text-brand-dark">
                 {{ bookingFlowLabel(c.bookingFlow) }}
               </span>
             </td>
@@ -59,7 +62,7 @@
             <td class="px-4 py-3">
               <span
                 class="rounded-full px-2 py-0.5 text-xs font-bold"
-                :class="c.isActive ? 'bg-emerald-50 text-success' : 'bg-gray-100 text-gray-600'"
+                :class="c.isActive ? 'bg-accent-light text-success' : 'bg-gray-100 text-gray-600'"
               >
                 {{ c.isActive ? 'مفعّل' : 'معطّل' }}
               </span>
@@ -69,7 +72,7 @@
               <button type="button" class="mr-2 text-xs font-bold text-amber-700" @click="toggleCategoryRow(c)">
                 {{ c.isActive ? 'تعطيل' : 'تفعيل' }}
               </button>
-              <button type="button" class="mr-2 text-xs font-bold text-emerald-700" @click="openSubCreate(c)">
+              <button type="button" class="mr-2 text-xs font-bold text-accent-dark" @click="openSubCreate(c)">
                 + فرعي
               </button>
               <button
@@ -212,10 +215,12 @@ import {
   readCategoryBooking,
 } from '@/utils/categoryBooking'
 import { apiMessage } from '@/utils/error'
+import ErrorBanner from '@/components/common/ErrorBanner.vue'
 
 const toast = useToast()
 
 const loading = ref(true)
+const error = ref<string | null>(null)
 const items = ref<CategoryDto[]>([])
 
 const modalOpen = ref(false)
@@ -242,12 +247,14 @@ function isTablerIcon(icon: unknown) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getCategories()
     const raw = res.data
     items.value = (Array.isArray(raw) ? raw : []) as CategoryDto[]
   } catch (e) {
-    toast.error(apiMessage(e))
+    items.value = []
+    error.value = apiMessage(e, 'تعذر تحميل التصنيفات')
   } finally {
     loading.value = false
   }

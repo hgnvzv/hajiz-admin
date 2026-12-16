@@ -127,13 +127,13 @@ const router = createRouter({
         {
           path: 'customers',
           name: 'customers',
-          meta: { title: 'الزبائن' },
+          meta: { titleKey: 'customers.title' },
           component: () => import('@/views/customers/CustomersListView.vue'),
         },
         {
           path: 'customers/:id',
           name: 'customer-detail',
-          meta: { title: 'تفاصيل الزبون' },
+          meta: { titleKey: 'customers.detailTitle' },
           component: () => import('@/views/customers/CustomerDetailView.vue'),
         },
         {

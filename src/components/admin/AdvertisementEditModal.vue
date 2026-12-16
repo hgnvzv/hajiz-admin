@@ -56,7 +56,7 @@
             <button type="button" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold" :disabled="saving" @click="close">
               إلغاء
             </button>
-            <button type="submit" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50" :disabled="saving">
+            <button type="submit" class="rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50" :disabled="saving">
               {{ saving ? 'جاري الحفظ…' : 'حفظ التعديلات' }}
             </button>
           </div>

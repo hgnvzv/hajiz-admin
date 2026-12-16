@@ -3,12 +3,12 @@
     <label class="mb-1 block text-xs font-bold text-slate-700">{{ label }}</label>
     <button
       type="button"
-      class="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-right transition hover:border-emerald-300 focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-100"
+      class="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-right transition hover:border-accent/40 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
       @click="open = !open"
     >
       <span class="flex items-center gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8FBF4]">
-          <i :class="['ti', selectedIcon]" style="color:#10B981; font-size:20px"></i>
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F3]">
+          <i :class="['ti', selectedIcon]" style="color:#22A983; font-size:20px"></i>
         </span>
         <span>
           <span class="block text-sm font-bold text-slate-900">{{ selectedLabel }}</span>
@@ -36,7 +36,7 @@
           :key="category"
           type="button"
           class="rounded-full px-3 py-1.5 text-xs font-bold transition"
-          :class="activeCategory === category ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+          :class="activeCategory === category ? 'bg-accent-light text-accent-dark' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
           @click="activeCategory = category"
         >
           {{ category }}
@@ -48,12 +48,12 @@
           v-for="icon in filteredIcons"
           :key="icon.className"
           type="button"
-          class="rounded-xl border p-2 text-center transition hover:border-emerald-300 hover:bg-emerald-50"
-          :class="modelValue === icon.className ? 'border-emerald-500 bg-[#A7F3D0]' : 'border-transparent bg-white'"
+          class="rounded-xl border p-2 text-center transition hover:border-accent/40 hover:bg-accent-light"
+          :class="modelValue === icon.className ? 'border-accent bg-accent-light' : 'border-transparent bg-white'"
           @click="select(icon.className)"
         >
-          <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8FBF4]">
-            <i :class="['ti', icon.className]" style="color:#10B981; font-size:18px"></i>
+          <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F7F3]">
+            <i :class="['ti', icon.className]" style="color:#22A983; font-size:18px"></i>
           </span>
           <span class="mt-1 block truncate text-[11px] font-bold text-slate-600">{{ icon.nameAr }}</span>
         </button>

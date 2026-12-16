@@ -65,9 +65,9 @@ export function isRestaurantDomain(domain: number | null): boolean {
 }
 
 export function domainBadgeClass(domain: number | null): string {
-  if (domain === BusinessDomainType.Clinic) return 'bg-teal-50 text-teal-800 ring-1 ring-teal-200'
-  if (domain === BusinessDomainType.IndependentDoctor) return 'bg-cyan-50 text-cyan-800 ring-1 ring-cyan-200'
-  if (domain === BusinessDomainType.Restaurant) return 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+  if (domain === BusinessDomainType.Clinic) return 'bg-medical-soft text-medical ring-1 ring-medical/20'
+  if (domain === BusinessDomainType.IndependentDoctor) return 'bg-medical-soft text-medical-dark ring-1 ring-medical/20'
+  if (domain === BusinessDomainType.Restaurant) return 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
   return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
 }
 

@@ -62,7 +62,7 @@
 
       <section v-for="section in sections" :key="section.title" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="mb-5 flex items-center gap-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl">{{ section.icon }}</div>
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-xl">{{ section.icon }}</div>
           <div>
             <h2 class="text-lg font-black text-slate-900">{{ section.title }}</h2>
             <p class="text-xs text-slate-500">{{ section.description }}</p>
@@ -86,7 +86,7 @@
 
       <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="mb-5 flex items-center gap-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl">💰</div>
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-light text-xl">💰</div>
           <div>
             <h2 class="text-lg font-black text-slate-900">إعدادات شحن Credits</h2>
             <p class="text-xs text-slate-500">حسابات التحويل وتعليمات شحن المحفظة للمزوّدين (محلات / حرفيون)</p>
@@ -124,7 +124,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <p class="text-sm text-slate-500">آخر تحديث: <span class="font-bold text-slate-700">{{ updatedAt ? formatDate(updatedAt) : '—' }}</span></p>
-        <button type="submit" class="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white disabled:opacity-50" :disabled="saving">
+        <button type="submit" class="rounded-xl bg-brand px-6 py-3 font-bold text-white disabled:opacity-50" :disabled="saving">
           {{ saving ? 'جار الحفظ...' : 'حفظ التعديلات' }}
         </button>
       </div>

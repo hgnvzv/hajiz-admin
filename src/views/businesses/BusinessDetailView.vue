@@ -120,10 +120,10 @@
         </dl>
 
         <div v-if="showMedicalLinks" class="mt-4 flex flex-wrap gap-2">
-          <RouterLink :to="`/medical/clinics/${biz.id}`" class="rounded-xl bg-teal-600 px-4 py-2 text-sm font-bold text-white">ملف العيادة</RouterLink>
+          <RouterLink :to="`/medical/clinics/${biz.id}`" class="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white">ملف العيادة</RouterLink>
         </div>
         <div v-if="showRestaurantLinks" class="mt-4 flex flex-wrap gap-2">
-          <RouterLink :to="`/restaurants/${biz.id}`" class="rounded-xl bg-amber-600 px-4 py-2 text-sm font-bold text-white">ملف المطعم</RouterLink>
+          <RouterLink :to="`/restaurants/${biz.id}`" class="rounded-xl bg-accent px-4 py-2 text-sm font-bold text-white">ملف المطعم</RouterLink>
           <RouterLink :to="`/restaurants/${biz.id}/menu`" class="rounded-xl bg-amber-50 px-4 py-2 text-sm font-bold text-amber-900">القائمة</RouterLink>
           <RouterLink :to="`/restaurants/${biz.id}/floors`" class="rounded-xl bg-amber-50 px-4 py-2 text-sm font-bold text-amber-900">الطوابق</RouterLink>
         </div>
@@ -481,7 +481,7 @@ function statusLabel(s: unknown) {
 
 function statusClass(s: unknown) {
   const v = String(s)
-  if (v === 'active') return 'bg-emerald-50 text-success ring-1 ring-emerald-200'
+  if (v === 'active') return 'bg-accent-light text-success ring-1 ring-accent/30'
   if (v === 'pending') return 'bg-amber-50 text-warning ring-1 ring-amber-200'
   if (v === 'suspended') return 'bg-red-50 text-danger ring-1 ring-red-200'
   return 'bg-gray-100 text-gray-700'
@@ -523,7 +523,7 @@ function hourOpenLabel(h: Record<string, unknown>) {
 function hourOpenClass(h: Record<string, unknown>) {
   return h.isOpen === false
     ? 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
-    : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+    : 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
 }
 
 function imgUrl(im: unknown) {

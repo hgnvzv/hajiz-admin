@@ -4,18 +4,18 @@
       <div class="flex flex-wrap items-end gap-3">
         <div class="min-w-[220px] flex-1">
           <label class="mb-1 block text-xs font-bold text-slate-500">بحث</label>
-          <input v-model="search" type="search" class="w-full rounded-xl border border-slate-200 px-4 py-2.5" placeholder="الاسم أو الهاتف" @keyup.enter="apply" />
+          <input v-model="search" type="search" class="input-field" placeholder="الاسم أو الهاتف" @keyup.enter="apply" />
         </div>
         <div class="w-full sm:w-44">
           <label class="mb-1 block text-xs font-bold text-slate-500">نوع المستخدم</label>
-          <select v-model="userType" class="w-full rounded-xl border border-slate-200 px-3 py-2.5" @change="apply">
+          <select v-model="userType" class="input-field" @change="apply">
             <option value="customer">الزبائن</option>
             <option value="business">أصحاب عمل</option>
             <option value="admin">المدراء</option>
           </select>
         </div>
-        <button type="button" class="rounded-xl bg-blue-600 px-5 py-2.5 font-bold text-white" @click="apply">بحث</button>
-        <button type="button" class="rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 font-bold text-blue-700" @click="openAdmin">+ مدير جديد</button>
+        <button type="button" class="rounded-xl bg-brand px-5 py-2.5 font-bold text-white" @click="apply">بحث</button>
+        <button type="button" class="rounded-xl border border-brand/20 bg-brand-light px-5 py-2.5 font-bold text-brand" @click="openAdmin">+ مدير جديد</button>
       </div>
     </div>
 
@@ -23,12 +23,14 @@
       :columns="columns"
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا يوجد مستخدمون"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-fullName="{ row }">
         <div>
@@ -37,7 +39,7 @@
         </div>
       </template>
       <template #cell-isActive="{ row }">
-        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-accent-light text-accent-dark' : 'bg-red-50 text-red-700'">
           {{ row.isActive !== false ? 'نشط' : 'موقوف' }}
         </span>
       </template>
@@ -66,7 +68,7 @@
           <input v-model="adminForm.password" required minlength="6" type="password" class="w-full rounded-xl border border-slate-200 px-3 py-2.5" placeholder="كلمة المرور" />
           <div class="flex gap-3 pt-2">
             <button type="button" class="flex-1 rounded-xl border border-slate-200 py-2.5 font-bold" @click="adminOpen = false">إلغاء</button>
-            <button type="submit" class="flex-1 rounded-xl bg-blue-600 py-2.5 font-bold text-white">حفظ</button>
+            <button type="submit" class="flex-1 rounded-xl bg-brand py-2.5 font-bold text-white">حفظ</button>
           </div>
         </form>
       </div>
@@ -96,6 +98,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 30
@@ -106,13 +109,16 @@ const adminForm = ref({ fullName: '', phone: '', password: '' })
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getUsers({ userType: userType.value, search: search.value || undefined, page: page.value, pageSize })
     const d = normalizePaged(res.data)
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل المستخدمين'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل المستخدمين')
   } finally {
     loading.value = false
   }

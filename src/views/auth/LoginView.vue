@@ -1,13 +1,15 @@
 <template>
-  <div class="relative min-h-screen overflow-hidden bg-slate-950" :dir="dir">
-    <div class="absolute inset-0 bg-brand/20" />
+  <div class="relative min-h-screen overflow-hidden bg-[#1a0a2e]" :dir="dir">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand via-[#3a1268] to-[#1a0a2e]" />
+    <div class="absolute -start-24 top-16 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
+    <div class="absolute -end-16 bottom-8 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
     <div class="relative flex min-h-screen items-center justify-center px-4 py-10">
       <section class="w-full max-w-md">
         <div class="mb-8 text-center">
-          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-3 shadow-float">
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-3 shadow-float ring-2 ring-accent/30">
             <img :src="officialLogo" alt="HAJIZ" class="h-full w-full object-contain" />
           </div>
-          <p class="mt-5 text-xs font-black tracking-[0.3em] text-brand-muted">HAJIZ</p>
+          <p class="mt-5 text-xs font-black tracking-[0.3em] text-accent">HAJIZ</p>
           <h1 class="mt-2 text-3xl font-black text-white">{{ t('login.title') }}</h1>
           <p class="mt-2 text-sm text-white/70">{{ t('login.subtitle') }}</p>
         </div>

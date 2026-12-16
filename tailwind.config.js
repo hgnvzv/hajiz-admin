@@ -5,12 +5,12 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#2E8B57',
-          dark: '#246F46',
-          light: '#E8F5EE',
-          muted: '#4CAF7A',
+          DEFAULT: '#4D1685',
+          dark: '#3A1066',
+          light: '#F3EAFB',
+          muted: '#22A983',
         },
-        /** Doctor portal medical identity (does not replace admin brand green). */
+        /** Doctor portal medical identity — same purple/turquoise pair, isolated from admin chrome tokens. */
         medical: {
           DEFAULT: '#4D1685',
           dark: '#3A1066',
@@ -18,19 +18,24 @@ export default {
           accent: '#22A983',
         },
         primary: {
-          DEFAULT: '#2E8B57',
-          dark: '#246F46',
-          light: '#E8F5EE',
+          DEFAULT: '#4D1685',
+          dark: '#3A1066',
+          light: '#F3EAFB',
         },
-        success: '#2E8B57',
+        accent: {
+          DEFAULT: '#22A983',
+          dark: '#1B8770',
+          light: '#E6F7F3',
+        },
+        success: '#22A983',
         danger: '#DC2626',
         warning: '#D97706',
-        info: '#0F766E',
-        border: '#E5E7EB',
+        info: '#4D1685',
+        border: '#E6E1EE',
         surface: '#FFFFFF',
         app: {
-          bg: '#F4F6F8',
-          text: '#1F2933',
+          bg: '#F6F4F9',
+          text: '#1F1630',
           muted: '#6B7280',
         },
       },
@@ -38,8 +43,8 @@ export default {
         cairo: ['Cairo', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)',
-        float: '0 8px 24px rgba(15, 23, 42, 0.08)',
+        card: '0 1px 2px rgba(77, 22, 133, 0.04), 0 1px 3px rgba(31, 22, 48, 0.06)',
+        float: '0 10px 28px rgba(77, 22, 133, 0.10)',
       },
     },
   },

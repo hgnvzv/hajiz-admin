@@ -39,7 +39,7 @@ const display = computed(() => {
 const wrap = computed(() => {
   const m = {
     primary: 'bg-brand-light text-brand',
-    success: 'bg-brand-light text-brand',
+    success: 'bg-accent-light text-accent-dark',
     warning: 'bg-amber-50 text-amber-700',
     danger: 'bg-red-50 text-red-600',
   }

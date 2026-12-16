@@ -22,7 +22,7 @@
         <h3 class="font-black">الجداول (إن وُجدت في الاستجابة)</h3>
         <p v-if="!schedules.length" class="mt-3 text-sm text-slate-500">لا توجد جداول في هذه الاستجابة.</p>
         <ul v-else class="mt-3 space-y-2 text-sm">
-          <li v-for="(s, i) in schedules" :key="i" class="rounded-xl bg-cyan-50 px-3 py-2">
+          <li v-for="(s, i) in schedules" :key="i" class="rounded-xl bg-medical-soft px-3 py-2">
             {{ s.dayOfWeek ?? s.day }} — {{ s.startTime }} / {{ s.endTime }}
           </li>
         </ul>

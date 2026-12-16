@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6" dir="rtl">
-    <RouterLink to="/complaints" class="inline-flex text-sm font-bold text-blue-600">← رجوع إلى الشكاوى</RouterLink>
+    <RouterLink to="/complaints" class="inline-flex text-sm font-bold text-brand">← رجوع إلى الشكاوى</RouterLink>
     <div v-if="loading" class="rounded-2xl border border-slate-200 bg-white py-16"><LoadingSpinner /></div>
     <template v-else-if="item">
       <div class="grid gap-6 lg:grid-cols-3">
@@ -20,7 +20,7 @@
         </section>
         <aside class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h3 class="text-lg font-black text-slate-900">إدارة الحالة</h3>
-          <a :href="`https://wa.me/${item.userPhone ?? ''}`" target="_blank" class="mt-4 block rounded-xl bg-emerald-50 p-3 text-center font-bold text-emerald-700">
+          <a :href="`https://wa.me/${item.userPhone ?? ''}`" target="_blank" class="mt-4 block rounded-xl bg-accent-light p-3 text-center font-bold text-accent-dark">
             تواصل واتساب: {{ item.userPhone ?? '—' }}
           </a>
           <label class="mt-5 block text-xs font-bold text-slate-500">الحالة</label>
@@ -32,7 +32,7 @@
           </select>
           <label class="mt-4 block text-xs font-bold text-slate-500">ملاحظات الإدارة</label>
           <textarea v-model="form.adminNotes" rows="5" class="mt-1 w-full rounded-xl border border-slate-200 p-3" />
-          <button type="button" class="mt-4 w-full rounded-xl bg-blue-600 py-2.5 font-bold text-white" @click="save">تحديث الحالة</button>
+          <button type="button" class="mt-4 w-full rounded-xl bg-brand py-2.5 font-bold text-white" @click="save">تحديث الحالة</button>
           <p v-if="item.resolvedAt" class="mt-3 text-xs text-slate-500">تم الحل: {{ formatDate(item.resolvedAt as string) }}</p>
         </aside>
       </div>

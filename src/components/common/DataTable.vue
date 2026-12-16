@@ -13,14 +13,14 @@
       <template v-else>
         <div class="overflow-x-auto">
           <table class="w-full min-w-[640px] text-sm">
-            <thead class="bg-slate-50 text-xs font-black uppercase tracking-wide text-app-muted">
+            <thead class="bg-brand-light text-xs font-black uppercase tracking-wide text-brand">
               <tr>
                 <th v-if="showIndex" class="px-4 py-3">#</th>
                 <th v-for="col in columns" :key="col.key" class="px-4 py-3">{{ col.label }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
-              <tr v-for="(row, idx) in rows" :key="rowKey(row, idx)" class="transition hover:bg-slate-50">
+              <tr v-for="(row, idx) in rows" :key="rowKey(row, idx)" class="transition hover:bg-brand-light/40">
                 <td v-if="showIndex" class="px-4 py-3 text-app-muted">
                   {{ (page - 1) * pageSize + idx + 1 }}
                 </td>

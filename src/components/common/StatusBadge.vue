@@ -18,14 +18,14 @@ const map: Record<
   string,
   { label: string; classes: string }
 > = {
-  active: { label: 'نشط', classes: 'bg-emerald-50 text-success ring-1 ring-emerald-200' },
+  active: { label: 'نشط', classes: 'bg-accent-light text-accent-dark ring-1 ring-accent/30' },
   pending: { label: 'قيد الانتظار', classes: 'bg-amber-50 text-warning ring-1 ring-amber-200' },
   suspended: { label: 'موقوف', classes: 'bg-red-50 text-danger ring-1 ring-red-200' },
-  confirmed: { label: 'مؤكد', classes: 'bg-emerald-50 text-success ring-1 ring-emerald-200' },
+  confirmed: { label: 'مؤكد', classes: 'bg-accent-light text-accent-dark ring-1 ring-accent/30' },
   completed: { label: 'مكتمل', classes: 'bg-primary-light text-primary-dark ring-1 ring-primary/30' },
   cancelled: { label: 'ملغي', classes: 'bg-red-50 text-danger ring-1 ring-red-200' },
   blocked: { label: 'محظور', classes: 'bg-red-50 text-danger ring-1 ring-red-200' },
-  open: { label: 'مفتوح', classes: 'bg-emerald-50 text-success ring-1 ring-emerald-200' },
+  open: { label: 'مفتوح', classes: 'bg-accent-light text-accent-dark ring-1 ring-accent/30' },
   closed: { label: 'مغلق', classes: 'bg-gray-100 text-gray-600 ring-1 ring-gray-200' },
 }
 

@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6" dir="rtl">
-    <RouterLink to="/craftsmen" class="inline-flex text-sm font-bold text-blue-600">← رجوع إلى الحرفيين</RouterLink>
+    <RouterLink to="/craftsmen" class="inline-flex text-sm font-bold text-brand">← رجوع إلى الحرفيين</RouterLink>
 
     <div v-if="loading" class="rounded-2xl border border-slate-200 bg-white py-16"><LoadingSpinner /></div>
     <template v-else-if="item">
@@ -11,7 +11,7 @@
           </span>
           <span
             class="rounded-full px-3 py-1 text-xs font-bold"
-            :class="item.isActive === false ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'"
+            :class="item.isActive === false ? 'bg-red-50 text-red-700' : 'bg-accent-light text-accent-dark'"
           >
             {{ item.isActive === false ? 'حساب معطّل' : 'حساب نشط' }}
           </span>
@@ -20,7 +20,7 @@
           <button
             v-if="item.status === 'Pending'"
             type="button"
-            class="rounded-xl bg-emerald-600 px-5 py-2.5 font-bold text-white"
+            class="rounded-xl bg-accent px-5 py-2.5 font-bold text-white"
             @click="approve"
           >
             قبول
@@ -50,7 +50,7 @@
           <div class="mt-5 flex flex-wrap items-start gap-5">
             <button
               type="button"
-              class="overflow-hidden rounded-2xl border border-slate-200 ring-offset-2 hover:ring-2 hover:ring-blue-300"
+              class="overflow-hidden rounded-2xl border border-slate-200 ring-offset-2 hover:ring-2 hover:ring-brand/30"
               @click="openLightbox(profileUrl)"
             >
               <img :src="profileUrl || '/favicon.ico'" alt="صورة الحرفي" class="h-28 w-28 object-cover" />
@@ -73,7 +73,7 @@
             <div class="grid gap-3 sm:grid-cols-2">
               <div class="rounded-xl bg-slate-50 p-3">
                 <dt class="text-xs font-bold text-slate-500">متاح الآن</dt>
-                <dd class="mt-1 font-bold" :class="item.isAvailableNow ? 'text-emerald-700' : 'text-slate-600'">
+                <dd class="mt-1 font-bold" :class="item.isAvailableNow ? 'text-accent-dark' : 'text-slate-600'">
                   {{ item.isAvailableNow ? 'نعم' : 'لا' }}
                   <span class="mr-1 text-xs font-normal text-slate-500">(للقراءة فقط)</span>
                 </dd>
@@ -102,7 +102,7 @@
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <span
                 class="rounded-full px-3 py-1 text-sm font-bold"
-                :class="item.canReceiveOrders ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'"
+                :class="item.canReceiveOrders ? 'bg-accent-light text-accent-dark' : 'bg-amber-100 text-amber-900'"
               >
                 {{ item.canReceiveOrders ? 'نشط — يستقبل طلبات' : 'موقوف — لا يستقبل طلبات' }}
               </span>
@@ -136,14 +136,14 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-lg font-black text-slate-900">الحرف</h3>
-          <span v-if="professionItems.length === 3" class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">3/3</span>
+          <span v-if="professionItems.length === 3" class="rounded-full bg-accent-light px-2.5 py-1 text-xs font-bold text-accent-dark">3/3</span>
           <span v-if="professionItems.length > 3" class="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">تحذير: أكثر من 3</span>
         </div>
         <div class="mt-4 flex flex-wrap gap-2">
           <span
             v-for="p in professionItems"
             :key="p.id"
-            class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-800"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1.5 text-sm font-bold text-brand-dark"
           >
             <img v-if="p.iconUrl" :src="p.iconUrl" alt="" class="h-5 w-5 rounded object-cover" />
             <span v-else-if="p.icon" class="text-base">{{ p.icon }}</span>
@@ -160,7 +160,7 @@
             v-for="(url, idx) in portfolioUrls"
             :key="url"
             type="button"
-            class="overflow-hidden rounded-xl border border-slate-200 ring-offset-2 hover:ring-2 hover:ring-blue-300"
+            class="overflow-hidden rounded-xl border border-slate-200 ring-offset-2 hover:ring-2 hover:ring-brand/30"
             @click="openLightbox(url)"
           >
             <img :src="url" :alt="`صورة ${idx + 1}`" class="h-36 w-full object-cover" />

@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6" dir="rtl">
-    <RouterLink to="/service-requests" class="inline-flex text-sm font-bold text-blue-600">← رجوع إلى الخدمات الموقعية</RouterLink>
+    <RouterLink to="/service-requests" class="inline-flex text-sm font-bold text-brand">← رجوع إلى الخدمات الموقعية</RouterLink>
     <div v-if="loading" class="rounded-2xl border border-slate-200 bg-white py-16"><LoadingSpinner /></div>
     <template v-else-if="item">
       <div class="grid gap-6 lg:grid-cols-2">
@@ -38,7 +38,7 @@
             <RouterLink
               v-if="item.parentRequestId"
               :to="`/service-requests/${item.parentRequestId}`"
-              class="mt-1 inline-block font-bold text-blue-700 hover:underline"
+              class="mt-1 inline-block font-bold text-brand hover:underline"
             >
               عرض الطلب الأصلي
             </RouterLink>

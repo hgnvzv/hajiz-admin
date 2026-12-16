@@ -5,7 +5,7 @@
         <button type="button" class="btn-primary" @click="openCreate">+ نوع مطبخ</button>
       </template>
     </PageHeader>
-    <DataTable :columns="columns" :rows="rows" :loading="loading" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد أنواع مطبخ" show-index>
+    <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد أنواع مطبخ" show-index @retry="load">
       <template #cell-icon="{ row }">
         <div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-orange-50">
           <img
@@ -18,7 +18,7 @@
         </div>
       </template>
       <template #cell-isActive="{ row }">
-        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">
+        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-accent-light text-accent-dark' : 'bg-slate-100 text-slate-600'">
           {{ row.isActive !== false ? 'مفعّل' : 'معطّل' }}
         </span>
       </template>
@@ -94,6 +94,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const modalOpen = ref(false)
 const saving = ref(false)
 const editingId = ref<string | null>(null)
@@ -108,12 +109,14 @@ function iconSrc(row: Record<string, unknown>) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminRestaurantCuisines()
     const d = normalizePaged(res.data)
     rows.value = d.items.length ? d.items : (Array.isArray(res.data) ? res.data as Record<string, unknown>[] : [])
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل أنواع المطبخ'))
+    rows.value = []
+    error.value = apiMessage(e, 'تعذر تحميل أنواع المطبخ')
   } finally {
     loading.value = false
   }

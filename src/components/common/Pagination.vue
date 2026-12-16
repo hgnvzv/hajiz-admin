@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-slate-50 px-4 py-3" :dir="dir">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-brand-light/40 px-4 py-3" :dir="dir">
     <p class="text-sm text-app-muted">
       {{ t('common.showing') }}
       <span class="font-bold text-app-text">{{ pageStart }}</span>
@@ -12,7 +12,7 @@
       <button type="button" class="btn-secondary text-xs" :disabled="page <= 1" @click="emit('change', page - 1)">
         {{ t('common.prev') }}
       </button>
-      <span class="px-2 text-sm font-bold">{{ page }} / {{ totalPages }}</span>
+      <span class="rounded-lg bg-white px-2 py-1 text-sm font-bold text-brand">{{ page }} / {{ totalPages }}</span>
       <button type="button" class="btn-secondary text-xs" :disabled="page >= totalPages" @click="emit('change', page + 1)">
         {{ t('common.next') }}
       </button>

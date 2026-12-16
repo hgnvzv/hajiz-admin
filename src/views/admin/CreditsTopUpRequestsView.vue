@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6" dir="rtl">
-    <div class="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+    <div class="rounded-2xl border border-brand/15 bg-brand-light px-4 py-3 text-sm text-brand-dark">
       <strong>ملاحظة:</strong> شحن الزبون معطّل في وضع الإطلاق — تتوقع طلبات من <strong>المحلات</strong> و<strong>الحرفيين</strong> فقط.
     </div>
 
@@ -11,7 +11,7 @@
           :key="f.value"
           type="button"
           class="rounded-xl px-4 py-2 text-sm font-bold transition"
-          :class="status === f.value ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+          :class="status === f.value ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
           @click="setStatus(f.value)"
         >
           {{ f.label }}
@@ -26,12 +26,14 @@
       :columns="columns"
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا توجد طلبات شحن"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-createdAt="{ row }">
         <span :class="row.status === 'Pending' ? 'font-bold text-amber-800' : ''">
@@ -54,7 +56,7 @@
           <p class="font-bold text-slate-900">{{ formatMoneyIQD(row.packageAmount) }}</p>
           <p
             v-if="row.approvedCreditsAmount != null && ['Approved', 'Redeemed'].includes(String(row.status))"
-            class="text-xs font-bold text-emerald-700"
+            class="text-xs font-bold text-accent-dark"
           >
             معتمد: {{ formatMoneyIQD(row.approvedCreditsAmount) }}
           </p>
@@ -72,7 +74,7 @@
         <button
           type="button"
           class="rounded-lg px-2.5 py-1.5 text-xs font-bold"
-          :class="row.status === 'Pending' ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300' : 'bg-blue-50 text-blue-700'"
+          :class="row.status === 'Pending' ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300' : 'bg-brand-light text-brand'"
           @click="openDetail(row)"
         >
           {{ row.status === 'Pending' ? 'مراجعة' : 'تفاصيل' }}
@@ -114,29 +116,29 @@
             </div>
             <div class="rounded-xl bg-slate-50 p-3">
               <dt class="text-xs font-bold text-slate-500">مبلغ الباقة المطلوبة</dt>
-              <dd class="mt-1 text-lg font-black text-emerald-700">{{ formatMoneyIQD(detail.packageAmount) }}</dd>
+              <dd class="mt-1 text-lg font-black text-accent-dark">{{ formatMoneyIQD(detail.packageAmount) }}</dd>
             </div>
             <div
               v-if="detail.approvedCreditsAmount != null"
-              class="rounded-xl bg-emerald-50 p-3 sm:col-span-2"
+              class="rounded-xl bg-accent-light p-3 sm:col-span-2"
             >
-              <dt class="text-xs font-bold text-emerald-700">المبلغ المعتمد</dt>
-              <dd class="mt-1 text-lg font-black text-emerald-900">{{ formatMoneyIQD(detail.approvedCreditsAmount) }}</dd>
+              <dt class="text-xs font-bold text-accent-dark">المبلغ المعتمد</dt>
+              <dd class="mt-1 text-lg font-black text-accent-dark">{{ formatMoneyIQD(detail.approvedCreditsAmount) }}</dd>
             </div>
           </dl>
 
-          <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
+          <div class="mt-4 rounded-xl border border-brand/15 bg-brand-light/50 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-500">رقم المرجع</span>
               <button
                 type="button"
-                class="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-blue-700 ring-1 ring-blue-200"
+                class="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-brand ring-1 ring-brand/20"
                 @click="copyText(String(detail.referenceNumber ?? ''))"
               >
                 نسخ
               </button>
             </div>
-            <p class="mt-2 break-all font-mono text-xl font-black tracking-wide text-blue-900">
+            <p class="mt-2 break-all font-mono text-xl font-black tracking-wide text-brand-dark">
               {{ detail.referenceNumber ?? '—' }}
             </p>
           </div>
@@ -166,7 +168,7 @@
           <div v-if="detail.status === 'Pending'" class="mt-6 flex flex-wrap gap-2">
             <button
               type="button"
-              class="flex-1 rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+              class="flex-1 rounded-xl bg-accent px-4 py-3 font-bold text-white hover:bg-accent-dark disabled:opacity-50"
               :disabled="actionLoading"
               @click="openApproveConfirm"
             >
@@ -241,7 +243,7 @@
           </button>
           <button
             type="button"
-            class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+            class="rounded-xl bg-accent px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
             :disabled="actionLoading"
             @click="confirmApprove"
           >
@@ -269,7 +271,7 @@
       @click.self="codeModalOpen = false"
     >
       <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" dir="rtl">
-        <h3 class="text-lg font-black text-emerald-800">تمت الموافقة بنجاح</h3>
+        <h3 class="text-lg font-black text-accent-dark">تمت الموافقة بنجاح</h3>
         <p class="mt-2 text-sm text-slate-600">{{ approvalResult.message ?? 'تم إنشاء كود الشحن' }}</p>
         <p
           v-if="approvalResult.requestedPackageAmount != null && approvalResult.creditsAmount != null && approvalResult.requestedPackageAmount !== approvalResult.creditsAmount"
@@ -277,15 +279,15 @@
         >
           الباقة المطلوبة: {{ formatMoneyIQD(approvalResult.requestedPackageAmount) }}
         </p>
-        <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
-          <p class="text-xs font-bold text-emerald-700">كود الشحن</p>
-          <p class="mt-2 font-mono text-2xl font-black tracking-widest text-emerald-900">{{ approvalResult.topUpCode }}</p>
+        <div class="mt-4 rounded-xl border border-accent/30 bg-accent-light p-4 text-center">
+          <p class="text-xs font-bold text-accent-dark">كود الشحن</p>
+          <p class="mt-2 font-mono text-2xl font-black tracking-widest text-accent-dark">{{ approvalResult.topUpCode }}</p>
           <p class="mt-2 text-sm font-bold text-slate-600">{{ formatMoneyIQD(approvalResult.creditsAmount) }}</p>
         </div>
         <div class="mt-4 flex gap-2">
           <button
             type="button"
-            class="flex-1 rounded-xl bg-emerald-600 py-3 font-bold text-white"
+            class="flex-1 rounded-xl bg-accent py-3 font-bold text-white"
             @click="copyText(String(approvalResult.topUpCode ?? ''))"
           >
             نسخ الكود
@@ -343,6 +345,7 @@ const columns: ColumnDef[] = [
 
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -380,6 +383,7 @@ const detailScreenshotUrl = computed(() => resolveMediaUrl(detail.value?.screens
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getCreditTopUpRequests({
       status: status.value || undefined,
@@ -390,7 +394,9 @@ async function load() {
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل طلبات الشحن'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل طلبات الشحن')
   } finally {
     loading.value = false
   }

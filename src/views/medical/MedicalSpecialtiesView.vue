@@ -5,15 +5,15 @@
         <button type="button" class="btn-primary" @click="openCreate">+ تخصص</button>
       </template>
     </PageHeader>
-    <DataTable :columns="columns" :rows="rows" :loading="loading" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد تخصصات" show-index>
+    <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="rows.length" :page="1" :page-size="Math.max(rows.length, 1)" empty-text="لا توجد تخصصات" show-index @retry="load">
       <template #cell-isActive="{ row }">
-        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'">
+        <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="row.isActive !== false ? 'bg-accent-light text-accent-dark' : 'bg-slate-100 text-slate-600'">
           {{ row.isActive !== false ? 'مفعّل' : 'معطّل' }}
         </span>
       </template>
       <template #cell-actions="{ row }">
         <div class="flex gap-1.5">
-          <button type="button" class="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-700" @click="openEdit(row)">تعديل</button>
+          <button type="button" class="rounded-lg bg-brand-light px-2.5 py-1.5 text-xs font-bold text-brand" @click="openEdit(row)">تعديل</button>
           <button type="button" class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-700" @click="toggle(row)">
             {{ row.isActive !== false ? 'تعطيل' : 'تفعيل' }}
           </button>
@@ -31,7 +31,7 @@
         <label class="flex items-center gap-2 text-sm font-bold"><input v-model="form.isActive" type="checkbox" /> مفعّل</label>
         <div class="flex justify-end gap-2">
           <button type="button" class="rounded-xl border px-4 py-2 font-bold" @click="modalOpen = false">إلغاء</button>
-          <button type="submit" class="rounded-xl bg-teal-700 px-4 py-2 font-bold text-white">حفظ</button>
+          <button type="submit" class="btn-primary">حفظ</button>
         </div>
       </form>
     </div>
@@ -63,17 +63,20 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const modalOpen = ref(false)
 const editingId = ref<string | null>(null)
 const form = ref({ nameAr: '', name: '', description: '', displayOrder: 0, isActive: true })
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminMedicalSpecialties()
     rows.value = normalizePaged(res.data).items.length ? normalizePaged(res.data).items : (Array.isArray(res.data) ? res.data as Record<string, unknown>[] : [])
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل التخصصات'))
+    rows.value = []
+    error.value = apiMessage(e, 'تعذر تحميل التخصصات')
   } finally {
     loading.value = false
   }

@@ -16,7 +16,7 @@
       <button
         type="button"
         class="rounded-xl px-4 py-2 text-sm font-bold text-white"
-        :class="form.killSwitchEnabled ? 'bg-emerald-600' : 'bg-rose-600'"
+        :class="form.killSwitchEnabled ? 'bg-accent' : 'bg-rose-600'"
         :disabled="saving"
         @click="toggleKill"
       >
@@ -44,7 +44,7 @@
           </h2>
           <span
             class="rounded-full px-3 py-1 text-xs font-bold"
-            :class="form.providerConfigured ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'"
+            :class="form.providerConfigured ? 'bg-accent-light text-accent-dark' : 'bg-amber-50 text-amber-800'"
           >
             {{ form.providerName }} ·
             {{
@@ -159,7 +159,7 @@
             <button
               type="button"
               class="rounded-lg px-3 py-1.5 text-xs font-bold"
-              :class="a.isActive ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'"
+              :class="a.isActive ? 'bg-rose-50 text-rose-700' : 'bg-accent-light text-accent-dark'"
               @click="toggleArticle(a)"
             >
               {{

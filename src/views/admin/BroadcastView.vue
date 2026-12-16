@@ -10,10 +10,10 @@
           <option :value="1">الزبائن فقط</option>
           <option :value="2">أصحاب المحلات فقط</option>
         </select>
-        <button type="submit" class="w-fit rounded-xl bg-blue-600 px-6 py-3 font-bold text-white" :disabled="sending">
+        <button type="submit" class="w-fit rounded-xl bg-brand px-6 py-3 font-bold text-white" :disabled="sending">
           {{ sending ? 'جار الإرسال...' : 'إرسال الإشعار' }}
         </button>
-        <p v-if="lastRecipientCount !== null" class="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
+        <p v-if="lastRecipientCount !== null" class="rounded-xl bg-accent-light px-4 py-3 text-sm font-bold text-accent-dark">
           تم إرسال الإشعار إلى {{ lastRecipientCount }} مستلم
         </p>
       </form>
@@ -21,7 +21,7 @@
 
     <section class="space-y-4">
       <h2 class="text-xl font-black text-slate-900">سجل الإشعارات</h2>
-      <DataTable :columns="columns" :rows="rows" :loading="loading" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد إشعارات مرسلة" @page-change="onPage">
+      <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد إشعارات مرسلة" @page-change="onPage" @retry="load">
         <template #cell-targetAudience="{ row }">{{ audienceLabel(row.targetAudience) }}</template>
         <template #cell-sentAt="{ row }">{{ formatDate(row.sentAt as string) }}</template>
       </DataTable>
@@ -51,6 +51,7 @@ const sending = ref(false)
 const lastRecipientCount = ref<number | null>(null)
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -62,13 +63,16 @@ function audienceLabel(v: unknown) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getBroadcasts({ page: page.value, pageSize })
     const d = normalizePaged(res.data)
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل سجل الإشعارات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل سجل الإشعارات')
   } finally {
     loading.value = false
   }

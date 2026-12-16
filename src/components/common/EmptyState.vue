@@ -1,6 +1,6 @@
 <template>
-  <div class="page-card px-6 py-14 text-center">
-    <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light text-brand">
+  <div class="px-6 py-14 text-center">
+    <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-light text-brand ring-2 ring-accent/30">
       <slot name="icon">∅</slot>
     </div>
     <p class="font-black text-app-text">{{ title }}</p>

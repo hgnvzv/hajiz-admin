@@ -44,12 +44,14 @@
       :columns="columns"
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       empty-text="لا توجد محلات مطابقة للبحث"
       show-index
       @page-change="onPage"
+      @retry="load"
     >
       <template #cell-name="{ row }">
         <div>
@@ -78,7 +80,7 @@
       <template #cell-isApproved="{ row }">
         <span
           class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold"
-          :class="row.isApproved ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'"
+          :class="row.isApproved ? 'bg-accent-light text-accent-dark ring-1 ring-accent/30' : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'"
         >
           {{ row.isApproved ? 'موافق عليه' : 'بانتظار الموافقة' }}
         </span>
@@ -86,7 +88,7 @@
       <template #cell-isActive="{ row }">
         <span
           class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold"
-          :class="row.isActive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-red-50 text-red-700 ring-1 ring-red-200'"
+          :class="row.isActive ? 'bg-accent-light text-accent-dark ring-1 ring-accent/30' : 'bg-red-50 text-red-700 ring-1 ring-red-200'"
         >
           {{ row.isActive ? 'نشط' : 'متوقف' }}
         </span>
@@ -166,6 +168,7 @@ const columns: ColumnDef[] = [
 
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -187,6 +190,7 @@ function formatAvg(v: unknown) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getBusinesses({
       search: search.value || undefined,
@@ -203,7 +207,9 @@ async function load() {
       : items.filter((row) => readDomainType(row) === wanted)
     total.value = wanted == null || Number.isNaN(wanted) ? (d.total ?? 0) : rows.value.length
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل المحلات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل المحلات')
   } finally {
     loading.value = false
   }

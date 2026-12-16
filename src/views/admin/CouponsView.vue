@@ -14,7 +14,7 @@
       </div>
       <button
         type="button"
-        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+        class="rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
         @click="openModal"
       >
         + كوبون جديد
@@ -28,16 +28,19 @@
       </div>
       <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <p class="text-xs font-bold text-slate-500">نشطة</p>
-        <p class="mt-2 text-3xl font-black text-emerald-600">{{ activeCount }}</p>
+        <p class="mt-2 text-3xl font-black text-accent">{{ activeCount }}</p>
       </div>
       <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <p class="text-xs font-bold text-slate-500">إجمالي الاستخدامات</p>
-        <p class="mt-2 text-3xl font-black text-blue-600">{{ totalUses }}</p>
+        <p class="mt-2 text-3xl font-black text-brand">{{ totalUses }}</p>
       </div>
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div v-if="loading" class="py-16"><LoadingSpinner /></div>
+      <div v-else-if="error" class="p-4">
+        <ErrorBanner :message="error" :retry="load" retry-label="إعادة المحاولة" />
+      </div>
       <div v-else-if="coupons.length === 0" class="px-6 py-16 text-center">
         <p class="mb-2 text-4xl">🎟️</p>
         <p class="font-bold text-slate-700">لا توجد كوبونات بعد</p>
@@ -45,7 +48,7 @@
       </div>
       <div v-else class="overflow-x-auto">
         <table class="w-full min-w-[720px] text-right text-sm">
-          <thead class="bg-slate-50">
+          <thead class="bg-brand-light text-brand">
             <tr>
               <th class="px-5 py-3 text-xs font-bold text-slate-600">الرمز</th>
               <th class="px-5 py-3 text-xs font-bold text-slate-600">الخصم</th>
@@ -61,7 +64,7 @@
             <tr v-for="c in coupons" :key="String(c.id)" class="group transition hover:bg-slate-50/80">
               <td class="px-5 py-3.5">
                 <span
-                  class="rounded-lg bg-blue-50 px-2 py-1 font-mono text-sm font-bold text-blue-700 ring-1 ring-blue-100"
+                  class="rounded-lg bg-brand-light px-2 py-1 font-mono text-sm font-bold text-brand ring-1 ring-brand/15"
                 >
                   {{ String(c.code ?? '') }}
                 </span>
@@ -77,7 +80,7 @@
               <td class="px-5 py-3.5">
                 <span
                   class="rounded-full px-2.5 py-1 text-xs font-bold"
-                  :class="isActive(c) ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' : 'bg-red-50 text-red-800 ring-1 ring-red-200'"
+                  :class="isActive(c) ? 'bg-accent-light text-accent-dark ring-1 ring-accent/30' : 'bg-red-50 text-red-800 ring-1 ring-red-200'"
                 >
                   {{ isActive(c) ? 'نشط' : 'متوقف' }}
                 </span>
@@ -87,7 +90,7 @@
                   <button
                     type="button"
                     class="rounded-lg px-2.5 py-1.5 text-xs font-bold transition"
-                    :class="isActive(c) ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-200' : 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'"
+                    :class="isActive(c) ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-200' : 'bg-accent-light text-accent-dark ring-1 ring-accent/30'"
                     @click="toggleCoupon(c)"
                   >
                     {{ isActive(c) ? 'إيقاف' : 'تفعيل' }}
@@ -192,7 +195,7 @@
             </button>
             <button
               type="button"
-              class="flex-1 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
+              class="flex-1 rounded-xl bg-brand py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-50"
               :disabled="creating"
               @click="create"
             >
@@ -210,12 +213,14 @@ import { computed, onMounted, ref } from 'vue'
 import { useToast } from 'vue-toastification'
 import { createAdminCoupon, deleteAdminCoupon, getAdminCoupons, toggleAdminCoupon } from '@/api'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
+import ErrorBanner from '@/components/common/ErrorBanner.vue'
 import { apiMessage } from '@/utils/error'
 import { formatDateShort, formatMoney } from '@/utils/format'
 
 const toast = useToast()
 const coupons = ref<Record<string, unknown>[]>([])
 const loading = ref(true)
+const error = ref<string | null>(null)
 const showModal = ref(false)
 const creating = ref(false)
 
@@ -279,12 +284,13 @@ function endDate(c: Record<string, unknown>) {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getAdminCoupons()
     coupons.value = normalizeCouponsList(res.data)
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الكوبونات'))
     coupons.value = []
+    error.value = apiMessage(e, 'تعذر تحميل الكوبونات')
   } finally {
     loading.value = false
   }

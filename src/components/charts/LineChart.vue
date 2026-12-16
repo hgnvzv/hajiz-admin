@@ -31,12 +31,12 @@ const chartData = computed(() => ({
     {
       label: props.label ?? 'الحجوزات',
       data: props.values,
-      borderColor: '#2E8B57',
-      backgroundColor: 'rgba(46, 139, 87, 0.12)',
+      borderColor: '#4D1685',
+      backgroundColor: 'rgba(77, 22, 133, 0.12)',
       fill: true,
       tension: 0.35,
       pointRadius: 4,
-      pointBackgroundColor: '#2E8B57',
+      pointBackgroundColor: '#22A983',
     },
   ],
 }))

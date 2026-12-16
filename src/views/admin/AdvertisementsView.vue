@@ -121,7 +121,7 @@
             :key="f.value"
             type="button"
             class="rounded-xl px-4 py-2 text-sm font-bold transition"
-            :class="status === f.value ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+            :class="status === f.value ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
             @click="setStatus(f.value)"
           >
             {{ f.label }}
@@ -141,10 +141,12 @@
     <AdvertisementTable
       :rows="rows"
       :loading="loading"
+      :error="error"
       :total="total"
       :page="page"
       :page-size="pageSize"
       @page-change="onPage"
+      @retry="load"
       @view="openDetail"
       @edit="openEdit"
       @approve="approve"
@@ -195,7 +197,7 @@
                 :href="detailAd.videoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex rounded-xl bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700 hover:bg-blue-100"
+                class="inline-flex rounded-xl bg-brand-light px-4 py-2 text-sm font-bold text-brand hover:bg-brand-light"
               >
                 فتح الفيديو
               </a>
@@ -210,7 +212,7 @@
               <button
                 v-if="detailAd.status === 'Pending'"
                 type="button"
-                class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white"
+                class="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white"
                 @click="openApprove(detailAd); detailOpen = false"
               >
                 قبول
@@ -218,7 +220,7 @@
               <button
                 v-if="['Pending', 'Active', 'Rejected', 'Approved'].includes(detailAd.status)"
                 type="button"
-                class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white"
+                class="rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white"
                 @click="openEdit(detailAd); detailOpen = false"
               >
                 تعديل
@@ -275,7 +277,7 @@
             </button>
             <button
               type="button"
-              class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+              class="rounded-xl bg-accent px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
               :disabled="actionLoading"
               @click="confirmApprove"
             >
@@ -326,7 +328,7 @@
             </button>
             <button
               type="button"
-              class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+              class="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
               :disabled="!imageFile || actionLoading"
               @click="confirmImage"
             >
@@ -359,7 +361,7 @@
             </button>
             <button
               type="button"
-              class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+              class="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
               :disabled="actionLoading"
               @click="confirmOrder"
             >
@@ -417,6 +419,7 @@ const filters = [
 
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -545,6 +548,7 @@ async function submitPlatform() {
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await adminAdvertisementsApi.list({
       status: status.value || undefined,
@@ -555,7 +559,9 @@ async function load() {
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل الإعلانات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل الإعلانات')
   } finally {
     loading.value = false
   }

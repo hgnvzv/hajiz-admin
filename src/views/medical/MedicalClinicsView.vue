@@ -5,12 +5,12 @@
     <div class="rounded-2xl border bg-white p-4">
       <div class="flex flex-wrap gap-3">
         <input v-model="search" type="search" class="min-w-[200px] flex-1 rounded-xl border px-4 py-2.5" placeholder="بحث بالاسم" @keyup.enter="load" />
-        <button type="button" class="rounded-xl bg-teal-700 px-5 py-2.5 font-bold text-white" @click="load">بحث</button>
+        <button type="button" class="btn-primary px-5" @click="load">بحث</button>
       </div>
     </div>
-    <DataTable :columns="columns" :rows="rows" :loading="loading" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد عيادات" show-index @page-change="onPage">
+    <DataTable :columns="columns" :rows="rows" :loading="loading" :error="error" :total="total" :page="page" :page-size="pageSize" empty-text="لا توجد عيادات" show-index @page-change="onPage" @retry="load">
       <template #cell-name="{ row }">
-        <RouterLink :to="`/medical/clinics/${row.businessId ?? row.id}`" class="font-bold text-teal-800 hover:underline">
+        <RouterLink :to="`/medical/clinics/${row.businessId ?? row.id}`" class="font-bold text-brand hover:underline">
           {{ row.nameAr ?? row.name ?? '—' }}
         </RouterLink>
         <p class="text-xs text-slate-500">{{ row.ownerName ?? '' }}</p>
@@ -19,7 +19,7 @@
         <DomainBadge :domain-type="row.domainType" />
       </template>
       <template #cell-actions="{ row }">
-        <RouterLink :to="`/medical/clinics/${row.businessId ?? row.id}`" class="rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800">تفاصيل</RouterLink>
+        <RouterLink :to="`/medical/clinics/${row.businessId ?? row.id}`" class="rounded-lg bg-brand-light px-2.5 py-1.5 text-xs font-bold text-brand">تفاصيل</RouterLink>
       </template>
     </DataTable>
   </div>
@@ -47,6 +47,7 @@ const columns: ColumnDef[] = [
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const total = ref(0)
 const page = ref(1)
 const pageSize = 20
@@ -54,13 +55,16 @@ const search = ref('')
 
 async function load() {
   loading.value = true
+  error.value = null
   try {
     const res = await getPublicMedicalClinics({ page: page.value, pageSize, search: search.value || undefined })
     const d = normalizePaged(res.data)
     rows.value = d.items
     total.value = d.total
   } catch (e) {
-    toast.error(apiMessage(e, 'تعذر تحميل العيادات'))
+    rows.value = []
+    total.value = 0
+    error.value = apiMessage(e, 'تعذر تحميل العيادات')
   } finally {
     loading.value = false
   }

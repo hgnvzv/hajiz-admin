@@ -4,11 +4,12 @@
     :class="asideClass"
     :dir="dir"
   >
+    <div class="brand-rail h-1 w-full" />
     <div class="flex items-center gap-3 border-b border-border px-5 py-4">
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-lg font-black text-white">ح</div>
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-lg font-black text-white shadow-sm ring-2 ring-accent/40">ح</div>
       <div>
         <p class="text-base font-black text-app-text">{{ t('app.name') }}</p>
-        <p class="text-[11px] font-bold text-app-muted">{{ t('app.admin') }}</p>
+        <p class="text-[11px] font-bold text-accent">{{ t('app.admin') }}</p>
       </div>
     </div>
 
@@ -23,16 +24,21 @@
             class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold transition"
             :class="
               isActive(item.to)
-                ? 'bg-brand-light text-brand-dark'
+                ? 'bg-brand-light text-brand ring-1 ring-brand/10'
                 : 'text-app-muted hover:bg-slate-50 hover:text-app-text'
             "
             @click="ui.setSidebar(false)"
           >
-            <component :is="item.icon" class="h-5 w-5 shrink-0" />
+            <span
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              :class="isActive(item.to) ? 'bg-brand text-white' : 'bg-slate-50 text-app-muted'"
+            >
+              <component :is="item.icon" class="h-4 w-4" />
+            </span>
             <span class="flex-1">{{ item.label }}</span>
             <span
               v-if="item.badge != null && item.badge > 0"
-              class="rounded-full bg-warning px-2 py-0.5 text-[10px] font-black text-white"
+              class="rounded-full bg-accent px-2 py-0.5 text-[10px] font-black text-white"
             >
               {{ item.badge }}
             </span>
@@ -45,6 +51,7 @@
       <button type="button" class="btn-secondary w-full" @click="logout">
         {{ t('nav.logout') }}
       </button>
+      <p class="mt-3 text-center text-[10px] leading-relaxed text-app-muted">{{ copyright }}</p>
     </div>
   </aside>
 </template>
@@ -75,6 +82,7 @@ import {
   UserGroupIcon,
   WrenchScrewdriverIcon,
 } from '@heroicons/vue/24/outline'
+import { copyrightFor } from '@/content/branding'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 import { useI18n } from '@/composables/useI18n'
@@ -84,6 +92,7 @@ const auth = useAuthStore()
 const ui = useUiStore()
 const route = useRoute()
 const router = useRouter()
+const copyright = computed(() => copyrightFor(locale.value))
 
 const asideClass = computed(() => {
   const open = ui.sidebarOpen

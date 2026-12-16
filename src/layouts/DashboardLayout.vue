@@ -12,6 +12,9 @@
       <main class="flex-1 p-4 md:p-6">
         <RouterView />
       </main>
+      <footer class="border-t border-border px-4 py-3 text-center text-[11px] text-app-muted">
+        {{ copyright }}
+      </footer>
     </div>
   </div>
 </template>
@@ -21,6 +24,7 @@ import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import AppSidebar from '@/components/common/AppSidebar.vue'
 import AppHeader from '@/components/common/AppHeader.vue'
+import { copyrightFor } from '@/content/branding'
 import { useUiStore } from '@/stores/ui'
 import { useNotificationsStore } from '@/stores/notifications'
 import { useToast } from 'vue-toastification'
@@ -31,7 +35,8 @@ const route = useRoute()
 const ui = useUiStore()
 const notifications = useNotificationsStore()
 const toast = useToast()
-const { t, dir, isRtl } = useI18n()
+const { t, dir, isRtl, locale } = useI18n()
+const copyright = computed(() => copyrightFor(locale.value))
 
 const pageTitle = computed(() => {
   const key = route.meta.titleKey as string | undefined

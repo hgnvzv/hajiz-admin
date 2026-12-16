@@ -76,7 +76,7 @@ export function statusLabel(status: unknown) {
 export function statusClass(status: unknown) {
   const key = String(status ?? '')
   if (['Approved', 'Resolved', 'Paid', 'Redeemed', 'active', 'completed', 'Accepted', 'Completed'].includes(key)) {
-    return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+    return 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
   }
   if (['Pending', 'InProgress', 'pending'].includes(key)) {
     return 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'
@@ -140,7 +140,7 @@ export function bookingPaymentStatusLabel(status: unknown) {
 export function bookingPaymentStatusClass(status: unknown) {
   const key = String(status ?? '')
   if (key === 'PaidWallet' || key === 'PaidCash') {
-    return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+    return 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
   }
   if (key === 'Unpaid') return 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'
   return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
@@ -184,7 +184,7 @@ export function discountStatusLabel(status: unknown) {
 export function discountStatusClass(status: unknown) {
   const k = String(status ?? '')
   if (k === 'Pending') return 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
-  if (k === 'Approved') return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+  if (k === 'Approved') return 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
   if (k === 'Rejected') return 'bg-red-50 text-red-700 ring-1 ring-red-200'
   if (k === 'Expired') return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
   return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
@@ -204,8 +204,8 @@ export function advertisementStatusLabel(status: unknown) {
 export function advertisementStatusClass(status: unknown) {
   const k = String(status ?? '')
   if (k === 'Pending') return 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
-  if (k === 'Approved') return 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
-  if (k === 'Active') return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+  if (k === 'Approved') return 'bg-brand-light text-brand ring-1 ring-brand/20'
+  if (k === 'Active') return 'bg-accent-light text-accent-dark ring-1 ring-accent/30'
   if (k === 'Rejected') return 'bg-red-50 text-red-700 ring-1 ring-red-200'
   if (k === 'Expired') return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
   return 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'

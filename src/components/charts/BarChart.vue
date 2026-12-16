@@ -29,13 +29,13 @@ const chartData = computed(() => ({
     {
       label: 'الإيرادات',
       data: props.revenue,
-      backgroundColor: 'rgba(46, 139, 87, 0.8)',
+      backgroundColor: 'rgba(77, 22, 133, 0.82)',
       borderRadius: 8,
     },
     {
       label: 'العمولة',
       data: props.commission,
-      backgroundColor: 'rgba(16, 185, 129, 0.75)',
+      backgroundColor: 'rgba(34, 169, 131, 0.8)',
       borderRadius: 8,
     },
   ],

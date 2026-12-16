@@ -21,7 +21,7 @@
           <div><dt class="text-slate-500">المنطقة</dt><dd class="font-bold">{{ item.areaName ?? '—' }}</dd></div>
           <div><dt class="text-slate-500">الحالة</dt><dd class="font-bold">{{ item.isActive === false ? 'متوقف' : 'نشط' }}</dd></div>
         </dl>
-        <RouterLink :to="`/businesses/${item.businessId ?? item.id}`" class="mt-4 inline-flex rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white">
+        <RouterLink :to="`/businesses/${item.businessId ?? item.id}`" class="btn-primary mt-4 inline-flex">
           فتح ملف العمل
         </RouterLink>
       </div>
@@ -30,7 +30,7 @@
         <h3 class="font-black">الأطباء المرتبطون</h3>
         <p v-if="!doctors.length" class="mt-3 text-sm text-slate-500">لا يوجد أطباء في الاستجابة الحالية.</p>
         <ul v-else class="mt-3 space-y-2">
-          <li v-for="d in doctors" :key="String(d.id)" class="rounded-xl bg-teal-50 px-3 py-2 text-sm font-bold text-teal-950">
+          <li v-for="d in doctors" :key="String(d.id)" class="rounded-xl bg-brand-light px-3 py-2 text-sm font-bold text-brand-dark">
             {{ d.fullName ?? d.nameAr ?? d.name ?? '—' }}
           </li>
         </ul>

@@ -5,15 +5,19 @@
 @tailwind utilities;
 
 :root {
-  --hajiz-emerald: #2e8b57;
-  --hajiz-emerald-dark: #246f46;
+  --hajiz-purple: #4d1685;
+  --hajiz-purple-dark: #3a1066;
+  --hajiz-accent: #22a983;
+  --hajiz-accent-dark: #1b8770;
+  --hajiz-emerald: #22a983;
+  --hajiz-emerald-dark: #1b8770;
   --hajiz-medical: #4d1685;
   --hajiz-medical-dark: #3a1066;
   --hajiz-medical-accent: #22a983;
-  --hajiz-bg: #f4f6f8;
-  --hajiz-text: #1f2933;
+  --hajiz-bg: #f6f4f9;
+  --hajiz-text: #1f1630;
   --hajiz-muted: #6b7280;
-  --hajiz-border: #e5e7eb;
+  --hajiz-border: #e6e1ee;
 }
 
 .doctor-shell {
@@ -48,37 +52,52 @@ h4 {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #eef1f4;
+  background: #efeaf5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c5cdd6;
+  background: #c9bfd6;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9aa6b2;
+  background: #4d1685;
 }
 
 @layer components {
   .page-card {
     @apply rounded-2xl border border-border bg-white shadow-card;
   }
+  .filter-card {
+    @apply page-card p-4;
+  }
   .btn-primary {
     @apply inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-50;
   }
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-accent-dark focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-bold text-app-text transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand/20;
+    @apply inline-flex items-center justify-center rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-bold text-app-text transition hover:bg-brand-light focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
   .btn-danger {
     @apply inline-flex items-center justify-center rounded-xl bg-danger px-4 py-2.5 text-sm font-bold text-white transition hover:bg-red-700 disabled:opacity-50;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-xl px-3 py-2 text-sm font-bold text-app-muted transition hover:bg-slate-100;
+    @apply inline-flex items-center justify-center rounded-xl px-3 py-2 text-sm font-bold text-app-muted transition hover:bg-brand-light hover:text-brand;
   }
   .input-field {
     @apply w-full rounded-xl border border-border bg-white px-3 py-2.5 text-sm text-app-text outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15;
   }
   .label-field {
     @apply mb-1 block text-xs font-bold text-app-muted;
+  }
+  .chip-active {
+    @apply rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white;
+  }
+  .chip-idle {
+    @apply rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-app-muted transition hover:bg-brand-light hover:text-brand;
+  }
+  .brand-rail {
+    background: linear-gradient(90deg, #4d1685 0%, #22a983 100%);
   }
 }
 

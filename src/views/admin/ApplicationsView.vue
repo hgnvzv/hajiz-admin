@@ -75,7 +75,7 @@
       <template #cell-actions="{ row }">
         <div class="flex flex-wrap gap-1.5">
           <RouterLink :to="`/applications/${row.id}`" class="rounded-lg bg-brand-light px-2.5 py-1.5 text-xs font-bold text-brand-dark">{{ t('common.details') }}</RouterLink>
-          <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800" @click="askApprove(row)">{{ t('apps.approve') }}</button>
+          <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-accent-light px-2.5 py-1.5 text-xs font-bold text-accent-dark" @click="askApprove(row)">{{ t('apps.approve') }}</button>
           <button v-if="row.status === 'Pending'" type="button" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-700" @click="openReject(row)">{{ t('apps.reject') }}</button>
         </div>
       </template>
